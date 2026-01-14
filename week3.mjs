@@ -42,14 +42,7 @@ function analyzeTemperatures(temperatures) {
   return `There were ${summary.coldDays} cold days, ${summary.mildDays} mild days, and ${summary.warmDays} warm days.`;
 }
 
-// Run and display result
 console.log(analyzeTemperatures(temperatures));
-
-
-
-
-
-
 
 /*
 2. Describe a lectureroom
@@ -64,6 +57,60 @@ console.log(analyzeTemperatures(temperatures));
     Create an array containing several lectureroom objects.
     Write a function that returns a sentence describing each lectureroom in natural language.
 */
+
+
+const lectureRooms = [
+  {
+    name: "A3023",
+    numberOfStudents: 50,
+    hasProjector: true,
+    hasWhiteboard: true,
+    hasNaturalLight: true,
+    floor: 3,
+  },
+  {
+    name: "B2021",
+    numberOfStudents: 18,
+    hasProjector: false,
+    hasWhiteboard: true,
+    hasNaturalLight: false,
+    floor: 2,
+  },
+  {
+    name: "A3027",
+    numberOfStudents: 40,
+    hasProjector: true,
+    hasWhiteboard: true,
+    hasNaturalLight: false,
+    floor: 3,
+  },
+];
+
+function describeLectureRooms(rooms) {
+  const descriptions = [];
+
+  for (let i = 0; i < rooms.length; i++) {
+    const room = rooms[i];
+
+    const sentence =
+      `Room ${room.name} is on floor ${room.floor} and has ${room.numberOfStudents} students. ` +
+      `It ${room.hasProjector ? "has" : "does not have"} a projector, ` +
+      `${room.hasWhiteboard ? "has" : "does not have"} a whiteboard, ` +
+      `and ${
+        room.hasNaturalLight ? "has" : "does not have"
+      } access to natural light.`;
+
+    descriptions.push(sentence);
+  }
+
+  return descriptions;
+}
+
+const roomDescriptions = describeLectureRooms(lectureRooms);
+for (let i = 0; i < roomDescriptions.length; i++) {
+  console.log(roomDescriptions[i]);
+}
+
 
 
 
