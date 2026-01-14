@@ -131,3 +131,59 @@ for (let i = 0; i < roomDescriptions.length; i++) {
 */
 
 const surveyData = JSON.parse(document.querySelector("#surveyData").value);
+
+
+function interpretSurveyResults(data) {
+  const result = {
+    positive: 0,
+    neutral: 0,
+    negative: 0,
+  };
+
+  for (let i = 0; i < data.length; i++) {
+    const answers = data[i];
+
+    for (let j = 0; j < answers.length; j++) {
+      const value = answers[j];
+
+      if (value < 1 || value > 5) {
+        continue;
+      }
+
+      if (value >= 4) {
+        result.positive++;
+      } else if (value === 3) {
+        result.neutral++;
+      } else {
+        result.negative++;
+      }
+    }
+  }
+
+  let majority;
+
+  if (result.positive > result.neutral && result.positive > result.negative) {
+    majority = "positive";
+  } else if (
+    result.negative > result.positive &&
+    result.negative > result.neutral
+  ) {
+    majority = "negative";
+  } else if (
+    result.neutral > result.positive &&
+    result.neutral > result.negative
+  ) {
+    majority = "neutral";
+  } else {
+    majority = "mixed";
+  }
+
+  return (
+    `The overall response is mostly ${majority}. ` +
+    `There were ${result.positive} positive answers, ` +
+    `${result.neutral} neutral answers, and ` +
+    `${result.negative} negative answers.`
+  );
+}
+
+console.log(interpretSurveyResults(surveyData));
